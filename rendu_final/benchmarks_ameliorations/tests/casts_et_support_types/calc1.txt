@@ -1,0 +1,61 @@
+x = 0.0 :: float
+y = 0 :: int
+z = 0.0 :: float
+b = True :: bool
+i = 0 :: int
+
+// Test 1 : int + float
+x = 2.0
+y = 3
+z = x + y
+put(z)
+
+// Test 2  float -> int affectation
+x = 3.9
+y = x
+put(y)
+
+// Test 3 : int comme condition
+x = 5.0
+y = 5
+if (y) then put(y)
+
+// Test 4 : float comme condition
+x = 0.0
+if (x) then put(1)
+
+// Test 5  bool dans arithmétique
+b = True
+y = b + 5
+put(y)
+
+// Test 6 : comparaison int/float
+y = 2
+x = 2.5
+if (y < x) then put(1)
+
+// Test 7 : bool comme condition de while
+b = True
+i = 0
+while (b) {
+    put(i)
+    i++
+    if (i == 3) then b = False
+}
+
+// Test 8 : déclaration avec cast
+y = 3.7
+put(y)
+x = 1
+put(x)
+
+résultat attendu : 
+	5.0      //Test 1 
+	3        //Test 2 
+	5        //Test 3 
+ 	         //Test 4 
+	6        //Test 5 
+	1        //Test 6 
+	0 1 2    //Test 7 
+        3 1.0    //Test 8 
+ 

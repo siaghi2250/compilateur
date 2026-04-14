@@ -1,0 +1,14 @@
+i = 0 :: int
+j = 0 :: int
+while (i < 3) {
+    j = 0
+    while (j < 3) {
+        if (j == 1) then break
+        put(j)
+        j++
+    }
+    put(i)
+    i++
+}
+
+résultat attendu :  0 0 0 1 0 2

@@ -1,0 +1,245 @@
+code MVaP : 
+PUSHI 0
+PUSHI 0
+STOREG 0
+  JUMP Start
+LABEL Start
+LABEL Label1
+PUSHG 0
+PUSHI 10
+INF
+JUMPF Label2
+PUSHG 0
+PUSHI 1
+ADD
+STOREG 0
+PUSHG 0
+PUSHI 2
+MOD
+PUSHI 0
+EQUAL
+JUMPF Label3
+JUMP Label1
+LABEL Label3
+PUSHG 0
+WRITE
+POP
+JUMP Label1
+LABEL Label2
+  HALT
+
+MVaP assemblé : 
+
+ Adr |  Instruction
+-----+---------------
+   0 | PUSHI 0
+   2 | PUSHI 0
+   4 | STOREG 0
+   6 | JUMP  8
+   8 | PUSHG 0
+  10 | PUSHI 10
+  12 | INF
+  13 | JUMPF 40
+  15 | PUSHG 0
+  17 | PUSHI 1
+  19 | ADD
+  20 | STOREG 0
+  22 | PUSHG 0
+  24 | PUSHI 2
+  26 | MOD
+  27 | PUSHI 0
+  29 | EQUAL
+  30 | JUMPF 34
+  32 | JUMP  8
+  34 | PUSHG 0
+  36 | WRITE
+  37 | POP
+  38 | JUMP  8
+  40 | HALT
+
+trace de la pile :
+
+  pc |               |    fp   pile
+====================================================
+   0 | PUSHI       0 |     0 [ ] 0
+   2 | PUSHI       0 |     0 [ 0 ] 1
+   4 | STOREG      0 |     0 [ 0 0 ] 2
+   6 | JUMP        8 |     0 [ 0 ] 1
+   8 | PUSHG       0 |     0 [ 0 ] 1
+  10 | PUSHI      10 |     0 [ 0 0 ] 2
+  12 | INF           |     0 [ 0 0 10 ] 3
+  13 | JUMPF      40 |     0 [ 0 1 ] 2
+  15 | PUSHG       0 |     0 [ 0 ] 1
+  17 | PUSHI       1 |     0 [ 0 0 ] 2
+  19 | ADD           |     0 [ 0 0 1 ] 3
+  20 | STOREG      0 |     0 [ 0 1 ] 2
+  22 | PUSHG       0 |     0 [ 1 ] 1
+  24 | PUSHI       2 |     0 [ 1 1 ] 2
+  26 | MOD           |     0 [ 1 1 2 ] 3
+  27 | PUSHI       0 |     0 [ 1 1 ] 2
+  29 | EQUAL         |     0 [ 1 1 0 ] 3
+  30 | JUMPF      34 |     0 [ 1 0 ] 2
+  34 | PUSHG       0 |     0 [ 1 ] 1
+  36 | WRITE         |     0 [ 1 1 ] 2
+      1
+  37 | POP           |     0 [ 1 1 ] 2
+  38 | JUMP        8 |     0 [ 1 ] 1
+   8 | PUSHG       0 |     0 [ 1 ] 1
+  10 | PUSHI      10 |     0 [ 1 1 ] 2
+  12 | INF           |     0 [ 1 1 10 ] 3
+  13 | JUMPF      40 |     0 [ 1 1 ] 2
+  15 | PUSHG       0 |     0 [ 1 ] 1
+  17 | PUSHI       1 |     0 [ 1 1 ] 2
+  19 | ADD           |     0 [ 1 1 1 ] 3
+  20 | STOREG      0 |     0 [ 1 2 ] 2
+  22 | PUSHG       0 |     0 [ 2 ] 1
+  24 | PUSHI       2 |     0 [ 2 2 ] 2
+  26 | MOD           |     0 [ 2 2 2 ] 3
+  27 | PUSHI       0 |     0 [ 2 0 ] 2
+  29 | EQUAL         |     0 [ 2 0 0 ] 3
+  30 | JUMPF      34 |     0 [ 2 1 ] 2
+  32 | JUMP        8 |     0 [ 2 ] 1
+   8 | PUSHG       0 |     0 [ 2 ] 1
+  10 | PUSHI      10 |     0 [ 2 2 ] 2
+  12 | INF           |     0 [ 2 2 10 ] 3
+  13 | JUMPF      40 |     0 [ 2 1 ] 2
+  15 | PUSHG       0 |     0 [ 2 ] 1
+  17 | PUSHI       1 |     0 [ 2 2 ] 2
+  19 | ADD           |     0 [ 2 2 1 ] 3
+  20 | STOREG      0 |     0 [ 2 3 ] 2
+  22 | PUSHG       0 |     0 [ 3 ] 1
+  24 | PUSHI       2 |     0 [ 3 3 ] 2
+  26 | MOD           |     0 [ 3 3 2 ] 3
+  27 | PUSHI       0 |     0 [ 3 1 ] 2
+  29 | EQUAL         |     0 [ 3 1 0 ] 3
+  30 | JUMPF      34 |     0 [ 3 0 ] 2
+  34 | PUSHG       0 |     0 [ 3 ] 1
+  36 | WRITE         |     0 [ 3 3 ] 2
+      3
+  37 | POP           |     0 [ 3 3 ] 2
+  38 | JUMP        8 |     0 [ 3 ] 1
+   8 | PUSHG       0 |     0 [ 3 ] 1
+  10 | PUSHI      10 |     0 [ 3 3 ] 2
+  12 | INF           |     0 [ 3 3 10 ] 3
+  13 | JUMPF      40 |     0 [ 3 1 ] 2
+  15 | PUSHG       0 |     0 [ 3 ] 1
+  17 | PUSHI       1 |     0 [ 3 3 ] 2
+  19 | ADD           |     0 [ 3 3 1 ] 3
+  20 | STOREG      0 |     0 [ 3 4 ] 2
+  22 | PUSHG       0 |     0 [ 4 ] 1
+  24 | PUSHI       2 |     0 [ 4 4 ] 2
+  26 | MOD           |     0 [ 4 4 2 ] 3
+  27 | PUSHI       0 |     0 [ 4 0 ] 2
+  29 | EQUAL         |     0 [ 4 0 0 ] 3
+  30 | JUMPF      34 |     0 [ 4 1 ] 2
+  32 | JUMP        8 |     0 [ 4 ] 1
+   8 | PUSHG       0 |     0 [ 4 ] 1
+  10 | PUSHI      10 |     0 [ 4 4 ] 2
+  12 | INF           |     0 [ 4 4 10 ] 3
+  13 | JUMPF      40 |     0 [ 4 1 ] 2
+  15 | PUSHG       0 |     0 [ 4 ] 1
+  17 | PUSHI       1 |     0 [ 4 4 ] 2
+  19 | ADD           |     0 [ 4 4 1 ] 3
+  20 | STOREG      0 |     0 [ 4 5 ] 2
+  22 | PUSHG       0 |     0 [ 5 ] 1
+  24 | PUSHI       2 |     0 [ 5 5 ] 2
+  26 | MOD           |     0 [ 5 5 2 ] 3
+  27 | PUSHI       0 |     0 [ 5 1 ] 2
+  29 | EQUAL         |     0 [ 5 1 0 ] 3
+  30 | JUMPF      34 |     0 [ 5 0 ] 2
+  34 | PUSHG       0 |     0 [ 5 ] 1
+  36 | WRITE         |     0 [ 5 5 ] 2
+      5
+  37 | POP           |     0 [ 5 5 ] 2
+  38 | JUMP        8 |     0 [ 5 ] 1
+   8 | PUSHG       0 |     0 [ 5 ] 1
+  10 | PUSHI      10 |     0 [ 5 5 ] 2
+  12 | INF           |     0 [ 5 5 10 ] 3
+  13 | JUMPF      40 |     0 [ 5 1 ] 2
+  15 | PUSHG       0 |     0 [ 5 ] 1
+  17 | PUSHI       1 |     0 [ 5 5 ] 2
+  19 | ADD           |     0 [ 5 5 1 ] 3
+  20 | STOREG      0 |     0 [ 5 6 ] 2
+  22 | PUSHG       0 |     0 [ 6 ] 1
+  24 | PUSHI       2 |     0 [ 6 6 ] 2
+  26 | MOD           |     0 [ 6 6 2 ] 3
+  27 | PUSHI       0 |     0 [ 6 0 ] 2
+  29 | EQUAL         |     0 [ 6 0 0 ] 3
+  30 | JUMPF      34 |     0 [ 6 1 ] 2
+  32 | JUMP        8 |     0 [ 6 ] 1
+   8 | PUSHG       0 |     0 [ 6 ] 1
+  10 | PUSHI      10 |     0 [ 6 6 ] 2
+  12 | INF           |     0 [ 6 6 10 ] 3
+  13 | JUMPF      40 |     0 [ 6 1 ] 2
+  15 | PUSHG       0 |     0 [ 6 ] 1
+  17 | PUSHI       1 |     0 [ 6 6 ] 2
+  19 | ADD           |     0 [ 6 6 1 ] 3
+  20 | STOREG      0 |     0 [ 6 7 ] 2
+  22 | PUSHG       0 |     0 [ 7 ] 1
+  24 | PUSHI       2 |     0 [ 7 7 ] 2
+  26 | MOD           |     0 [ 7 7 2 ] 3
+  27 | PUSHI       0 |     0 [ 7 1 ] 2
+  29 | EQUAL         |     0 [ 7 1 0 ] 3
+  30 | JUMPF      34 |     0 [ 7 0 ] 2
+  34 | PUSHG       0 |     0 [ 7 ] 1
+  36 | WRITE         |     0 [ 7 7 ] 2
+      7
+  37 | POP           |     0 [ 7 7 ] 2
+  38 | JUMP        8 |     0 [ 7 ] 1
+   8 | PUSHG       0 |     0 [ 7 ] 1
+  10 | PUSHI      10 |     0 [ 7 7 ] 2
+  12 | INF           |     0 [ 7 7 10 ] 3
+  13 | JUMPF      40 |     0 [ 7 1 ] 2
+  15 | PUSHG       0 |     0 [ 7 ] 1
+  17 | PUSHI       1 |     0 [ 7 7 ] 2
+  19 | ADD           |     0 [ 7 7 1 ] 3
+  20 | STOREG      0 |     0 [ 7 8 ] 2
+  22 | PUSHG       0 |     0 [ 8 ] 1
+  24 | PUSHI       2 |     0 [ 8 8 ] 2
+  26 | MOD           |     0 [ 8 8 2 ] 3
+  27 | PUSHI       0 |     0 [ 8 0 ] 2
+  29 | EQUAL         |     0 [ 8 0 0 ] 3
+  30 | JUMPF      34 |     0 [ 8 1 ] 2
+  32 | JUMP        8 |     0 [ 8 ] 1
+   8 | PUSHG       0 |     0 [ 8 ] 1
+  10 | PUSHI      10 |     0 [ 8 8 ] 2
+  12 | INF           |     0 [ 8 8 10 ] 3
+  13 | JUMPF      40 |     0 [ 8 1 ] 2
+  15 | PUSHG       0 |     0 [ 8 ] 1
+  17 | PUSHI       1 |     0 [ 8 8 ] 2
+  19 | ADD           |     0 [ 8 8 1 ] 3
+  20 | STOREG      0 |     0 [ 8 9 ] 2
+  22 | PUSHG       0 |     0 [ 9 ] 1
+  24 | PUSHI       2 |     0 [ 9 9 ] 2
+  26 | MOD           |     0 [ 9 9 2 ] 3
+  27 | PUSHI       0 |     0 [ 9 1 ] 2
+  29 | EQUAL         |     0 [ 9 1 0 ] 3
+  30 | JUMPF      34 |     0 [ 9 0 ] 2
+  34 | PUSHG       0 |     0 [ 9 ] 1
+  36 | WRITE         |     0 [ 9 9 ] 2
+      9
+  37 | POP           |     0 [ 9 9 ] 2
+  38 | JUMP        8 |     0 [ 9 ] 1
+   8 | PUSHG       0 |     0 [ 9 ] 1
+  10 | PUSHI      10 |     0 [ 9 9 ] 2
+  12 | INF           |     0 [ 9 9 10 ] 3
+  13 | JUMPF      40 |     0 [ 9 1 ] 2
+  15 | PUSHG       0 |     0 [ 9 ] 1
+  17 | PUSHI       1 |     0 [ 9 9 ] 2
+  19 | ADD           |     0 [ 9 9 1 ] 3
+  20 | STOREG      0 |     0 [ 9 10 ] 2
+  22 | PUSHG       0 |     0 [ 10 ] 1
+  24 | PUSHI       2 |     0 [ 10 10 ] 2
+  26 | MOD           |     0 [ 10 10 2 ] 3
+  27 | PUSHI       0 |     0 [ 10 0 ] 2
+  29 | EQUAL         |     0 [ 10 0 0 ] 3
+  30 | JUMPF      34 |     0 [ 10 1 ] 2
+  32 | JUMP        8 |     0 [ 10 ] 1
+   8 | PUSHG       0 |     0 [ 10 ] 1
+  10 | PUSHI      10 |     0 [ 10 10 ] 2
+  12 | INF           |     0 [ 10 10 10 ] 3
+  13 | JUMPF      40 |     0 [ 10 0 ] 2
+  40 | HALT          |     0 [ 10 ] 1
+HALT avec pile non vide : [ 10 ] 1
+
+

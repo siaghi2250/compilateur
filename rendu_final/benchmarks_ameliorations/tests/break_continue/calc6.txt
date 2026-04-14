@@ -1,0 +1,19 @@
+i = 0 :: int
+j = 0 :: int
+k = 0 :: int
+
+while (i < 3) {
+    if (i == 2) then break
+    for (j = 0 ; j < 4 ; j++) {
+        if (j % 2 == 0) then continue
+        for (k = 0 ; k < 5 ; k++) {
+            if (k == 3) then break
+            put(k)
+        }
+        put(j)
+    }
+    i++
+}
+put(i)
+
+résultat attendu : 0 1 2 1 0 1 2 3 0 1 2 1 0 1 2 3 2
